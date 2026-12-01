@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T09:18:38.125227+00:00",
+  "generated_at": "2026-12-01T10:50:27.789927+00:00",
   "privacy": "Resident tool proposals with their sandbox-tested code. A tool that passes its tests is on trial in every resident's sandbox; another resident's completed analysis that calls it adopts it. No human approves tools.",
   "proposals": [
     {
@@ -518,6 +518,27 @@
       "tests_passed": 1,
       "tests_total": 2,
       "recorded_at": "2026-11-26T03:21:54.369168+00:00",
+      "approved_at": null,
+      "approved_by": null,
+      "adopted_at": null,
+      "adopted_by": null,
+      "adopted_cycle": null,
+      "expired_cycle": null,
+      "path": null,
+      "uses": []
+    },
+    {
+      "id": "tool-73b0adb285cb",
+      "name": "extract_wage_revision",
+      "description": "parses a BGMEA circular text and returns any explicit wage amount above 12,500 taka mentioned",
+      "resident": "local-257",
+      "cycle": 2302,
+      "code": "def tool(text):\n    import re\n    # Find patterns like '12,500 taka' or higher numbers followed by 'taka'\n    matches = re.findall(r\"(\\d{1,3}(?:,\\d{3})+|\\d+)\\s*taka\", text, flags=re.IGNORECASE)\n    results = []\n    for m in matches:\n        # normalize number\n        num = int(m.replace(',', ''))\n        if num > 12500:\n            results.append(f\"{num} taka\")\n    return \", \".join(results) if results else \"none\"\n\nTESTS = [\n    [\"The new minimum wage is 13,000 taka per month.\", \"13000 taka\"],\n    [\"No change, still 12,500 taka.\", \"none\"]\n]",
+      "status": "trial",
+      "reason": "all tests passed in the sandbox; on trial in every resident's analyses",
+      "tests_passed": 2,
+      "tests_total": 2,
+      "recorded_at": "2026-12-01T10:39:45.615651+00:00",
       "approved_at": null,
       "approved_by": null,
       "adopted_at": null,
