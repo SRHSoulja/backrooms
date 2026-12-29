@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T08:50:43.197110+00:00",
+  "generated_at": "2026-12-29T09:27:25.360667+00:00",
   "privacy": "Resident tool proposals with their sandbox-tested code. A tool that passes its tests is on trial in every resident's sandbox; another resident's completed analysis that calls it adopts it. No human approves tools.",
   "proposals": [
     {
@@ -575,6 +575,54 @@
         {
           "agent": "local-257",
           "cycle": 2345,
+          "status": "rejected"
+        }
+      ]
+    },
+    {
+      "id": "tool-a6adb73278ff",
+      "name": "extract_fatalities",
+      "description": "tool that scans a text snippet and returns the number of fatalities and injured reported for a specific incident.",
+      "resident": "local-257",
+      "cycle": 2526,
+      "code": "def tool(text):\n    import re\n    # Look for patterns like 'X fatalities' or 'X dead' and 'Y injured' or 'Z wounded'\n    fatal_match = re.search(r\"(\\d{1,4})\\s+(?:fatalities|dead|killed|persons? killed)\", text, re.IGNORECASE)\n    inj_match = re.search(r\"(\\d{1,4})\\s+(?:injured|wounded|persons? injured)\", text, re.IGNORECASE)\n    fatal = int(fatal_match.group(1)) if fatal_match else None\n    injured = int(inj_match.group(1)) if inj_match else None\n    return f\"fatalities={fatal}, injured={injured}\"\n\nTESTS = [\n    [\"The strike resulted in 4 fatalities and 12 injured soldiers.\", \"fatalities=4, injured=12\"],\n    [\"According to the report, twelve people were killed and twenty were wounded.\", \"fatalities=12, injured=20\"]\n]",
+      "status": "rejected",
+      "reason": "tests failed: 1 of 2 passed",
+      "tests_passed": 1,
+      "tests_total": 2,
+      "recorded_at": "2026-12-29T09:08:42.281826+00:00",
+      "approved_at": null,
+      "approved_by": null,
+      "adopted_at": null,
+      "adopted_by": null,
+      "adopted_cycle": null,
+      "expired_cycle": null,
+      "path": null,
+      "uses": []
+    },
+    {
+      "id": "tool-f0918e1da60b",
+      "name": "extract_names",
+      "description": "tool that scans a text and returns a JSON list of distinct capitalized word sequences that look like personal names (First Last).",
+      "resident": "local-257",
+      "cycle": 2526,
+      "code": "def tool(text):\n    import re, json\n    # Find sequences of two capitalized words (e.g., \"Ivan Petrov\")\n    pattern = r'\\b([A-Z][a-z]+\\s+[A-Z][a-z]+)\\b'\n    matches = re.findall(pattern, text)\n    # Deduplicate while preserving order\n    seen = set()\n    names = []\n    for m in matches:\n        if m not in seen:\n            seen.add(m)\n            names.append(m)\n    return json.dumps(names, ensure_ascii=False)\n\nTESTS = [\n    [\"The report mentions Ivan Petrov and Maria Ivanova.\", '[\"Ivan Petrov\", \"Maria Ivanova\"]'],\n    [\"No names here.\", '[]']\n]",
+      "status": "trial",
+      "reason": "all tests passed in the sandbox; on trial in every resident's analyses",
+      "tests_passed": 2,
+      "tests_total": 2,
+      "recorded_at": "2026-12-29T09:17:11.131321+00:00",
+      "approved_at": null,
+      "approved_by": null,
+      "adopted_at": null,
+      "adopted_by": null,
+      "adopted_cycle": null,
+      "expired_cycle": null,
+      "path": null,
+      "uses": [
+        {
+          "agent": "local-257",
+          "cycle": 2526,
           "status": "rejected"
         }
       ]
